@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="IDX Swing Screener: prototype riset saham BEI, dashboard, screener teknikal, dan kalkulator risiko. Data DEMO sintetis.">
+  <title>IDX Swing Screener · Prototype</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">↗</div><div><div class="brand-name">IDX <span>SWING</span></div><div class="brand-caption">RESEARCH TERMINAL</div></div></div>
+    <div class="section-caption">WORKSPACE</div>
+    <nav class="navigation" aria-label="Navigasi utama">
+      <button class="nav active" data-page="dashboard"><span class="nav-icon">▦</span><span>Market Dashboard</span></button>
+      <button class="nav" data-page="screener"><span class="nav-icon">◈</span><span>Stock Screener</span></button>
+      <button class="nav" data-page="risk"><span class="nav-icon">▤</span><span>Risk Calculator</span></button>
+      <button class="nav" data-page="about"><span class="nav-icon">ⓘ</span><span>Tentang Proyek</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="demo-chip"><span class="live-dot"></span>SYNTHETIC DATA</div>
+      <p>Data simulasi untuk pengujian perangkat lunak. Bukan harga aktual atau rekomendasi trading.</p>
+      <div class="footer-border"></div>
+      <span class="version">Prototype v0.1.0 · GitHub Pages</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="mobile-menu" id="menuButton" aria-label="Buka menu">☰</button><span class="breadcrumb">RESEARCH / <strong id="pageBreadcrumb">MARKET DASHBOARD</strong></span></div>
+      <div class="top-actions"><div class="status-pill"><span class="live-dot"></span>DEMO MODE</div><div class="asof" id="topDate">Memuat data…</div></div>
+    </header>
+    <div class="page-body">
+      <div class="warning-strip" role="note"><strong>DATA SIMULASI</strong><span>Semua ticker DEMO_*, harga, IHSG, dan indikator adalah sintetis. Jangan digunakan untuk transaksi saham.</span></div>
+      <section class="page active" id="page-dashboard" aria-labelledby="dashboard-title">
+        <div class="page-heading"><div><div class="eyebrow">OVERVIEW / EOD ANALYTICS</div><h1 id="dashboard-title">Market Dashboard</h1><p>Gambaran pasar dan distribusi tren dari dataset contoh.</p></div><button class="btn btn-outline" id="refreshButton">↻ Muat ulang data</button></div>
+        <div class="kpi-grid" id="dashboardKPIs"><div class="loading">Menghitung ringkasan…</div></div>
+        <div class="dashboard-grid">
+          <div class="panel span-8"><div class="panel-head"><div><h2>IHSG — simulasi</h2><p>90 sesi terakhir · bukan indeks sebenarnya</p></div><span class="tag">INDEX / DEMO</span></div><div id="indexChart" class="chart-area"></div></div>
+          <div class="panel span-4"><div class="panel-head"><div><h2>Market Breadth</h2><p>Proporsi saham demo di atas EMA</p></div></div><div id="breadthBox" class="breadth-area"></div><div class="rule"></div><p class="mini-note">Penghitungan hanya terhadap ticker sintetis dengan data indikator lengkap.</p></div>
+          <div class="panel span-12"><div class="panel-head"><div><h2>Snapshot Saham</h2><p>Ringkasan setiap ticker dan kondisi teknikalnya</p></div><button class="text-link" id="gotoScreener">Buka screener →</button></div><div class="table-scroll"><table class="data-table" id="dashboardTable"><thead><tr><th>Ticker</th><th>Close</th><th>Return 1D</th><th>RSI14</th><th>RVOL20</th><th>ATR%</th><th>Trend</th></tr></thead><tbody></tbody></table></div></div>
+        </div>
+      </section>
+      <section class="page" id="page-screener" aria-labelledby="screener-title">
+        <div class="page-heading"><div><div class="eyebrow">TECHNICAL / FILTERING</div><h1 id="screener-title">Stock Screener</h1><p>Filter BRK_V1C yang dapat dijelaskan, bukan sinyal jual/beli aktual.</p></div><span class="tag">SETUP: BREAKOUT V1C</span></div>
+        <div class="panel filter-panel"><div class="filter-top"><div><h2>Atur parameter</h2><p>Perubahan filter dihitung langsung di browser.</p></div><button class="btn btn-ghost" id="resetFilters">Reset filter</button></div>
+          <div class="filter-grid">
+            <label class="field"><span>RVOL minimum <b id="rvolLabel">1,5x</b></span><input type="range" id="rvolInput" min="0.5" max="3.5" step="0.1" value="1.5"></label>
+            <label class="field"><span>ADTV minimum <b id="adtvLabel">Rp5 M</b></span><input type="range" id="adtvInput" min="0" max="20" step="1" value="5"></label>
+            <label class="field"><span>RSI minimum <b id="rsiLabel">50</b></span><input type="range" id="rsiInput" min="30" max="70" step="5" value="50"></label>
+            <label class="field"><span>Distance EMA20 maksimum <b id="distLabel">5%</b></span><input type="range" id="distInput" min="1" max="15" step="1" value="5"></label>
+          </div>
+          <div class="toggle-group"><label class="toggle"><input type="checkbox" id="breakoutToggle" checked><span>Wajib breakout 20 sesi</span></label><label class="toggle"><input type="checkbox" id="rsToggle" checked><span>RS vs IHSG positif</span></label><label class="toggle"><input type="checkbox" id="onlyPassToggle"><span>Tampilkan hanya lolos</span></label></div>
+        </div>
+        <div class="results-heading"><div class="metric-intro"><strong id="passCount">—</strong><span> / <span id="universeCount">—</span> ticker lolos</span></div><div class="search-field"><span>⌕</span><input type="search" id="tickerSearch" placeholder="Cari ticker…" aria-label="Cari ticker"></div></div>
+        <div class="panel no-padding"><div class="table-scroll"><table class="data-table interactive-table" id="screenerTable"><thead><tr><th>Ticker</th><th>Close</th><th>EMA20</th><th>RSI14</th><th>ROC5</th><th>RVOL20</th><th>RS20</th><th>ADTV20</th><th>Hasil</th></tr></thead><tbody></tbody></table></div><div class="table-foot">Klik baris saham untuk melihat grafik dan alasan lolos/gagal.</div></div>
+        <div class="detail-grid" id="detailGrid"><div class="panel span-8"><div class="panel-head"><div><div class="eyebrow" id="detailTicker">—</div><h2 id="detailName">Detail saham</h2></div><div class="segmented"><button class="period active" data-period="30">30D</button><button class="period" data-period="60">60D</button><button class="period" data-period="90">90D</button></div></div><div id="stockChart" class="chart-area stock-chart"></div><div class="chart-legend"><span><i class="dot teal"></i>Close</span><span><i class="dot blue"></i>EMA20</span><span><i class="dot gold"></i>EMA50</span></div></div>
+        <div class="panel span-4"><div class="panel-head"><div><h2>Filter Checklist</h2><p id="checklistSubtitle">Evaluasi syarat aktif</p></div></div><div id="checklist" class="checklist"></div></div></div>
+      </section>
+      <section class="page" id="page-risk" aria-labelledby="risk-title">
+        <div class="page-heading"><div><div class="eyebrow">PORTFOLIO / RISK ENGINE</div><h1 id="risk-title">Trade Risk Calculator</h1><p>Simulasi jumlah lot, stop-loss berbasis ATR, biaya, dan reward/risk.</p></div><span class="tag">LONG ONLY / DEMO</span></div>
+        <div class="risk-grid"><div class="panel"><div class="panel-head"><div><h2>Parameter simulasi</h2><p>Nilai dapat diubah secara langsung.</p></div></div>
+          <div class="form-grid">
+            <label class="form-field">Ticker acuan ATR<select id="riskTicker"></select></label>
+            <label class="form-field">Modal tersedia (Rp)<input id="capitalInput" type="number" min="100000" step="100000" value="10000000"></label>
+            <label class="form-field">Harga entry simulasi (Rp)<input id="entryInput" type="number" min="1" step="0.01" value="1000"></label>
+            <label class="form-field">ATR14 (Rp)<input id="atrInput" type="number" min="0.01" step="0.01" value="30"></label>
+            <label class="form-field">Risiko per transaksi (%)<input id="riskPctInput" type="number" min="0.1" max="10" step="0.1" value="1"></label>
+            <label class="form-field">Stop multiplier ATR<input id="atrMultInput" type="number" min="0.5" max="6" step="0.25" value="1.5"></label>
+            <label class="form-field">Target (R bruto)<input id="targetRInput" type="number" min="0.5" max="10" step="0.25" value="2"></label>
+            <label class="form-field">Slippage per sisi (%)<input id="slipInput" type="number" min="0" max="5" step="0.05" value="0.1"></label>
+            <label class="form-field">Fee beli (%)<input id="buyFeeInput" type="number" min="0" max="5" step="0.01" value="0.15"></label>
+            <label class="form-field">Fee jual (%)<input id="sellFeeInput" type="number" min="0" max="5" step="0.01" value="0.25"></label>
+          </div><p class="mini-note">Simulasi tidak menerapkan fraksi harga, ARA/ARB, order book, atau batas likuiditas BEI. Level harga bersifat teoritis.</p>
+        </div><div class="panel"><div class="panel-head"><div><h2>Hasil perhitungan</h2><p>Estimasi jika stop atau target terisi sesuai asumsi.</p></div></div><div id="riskError" class="error hidden"></div><div class="risk-hero"><span>Ukuran posisi sesuai asumsi</span><strong id="riskLots">— lot</strong><small id="riskShares">— saham</small></div><div class="risk-result-grid">
+            <div class="mini-kpi"><span>Stop teoritis</span><strong id="resultStop">—</strong></div>
+            <div class="mini-kpi"><span>Target teoritis</span><strong id="resultTarget">—</strong></div>
+            <div class="mini-kpi"><span>Anggaran risiko</span><strong id="resultBudget">—</strong></div>
+            <div class="mini-kpi"><span>Biaya pembelian</span><strong id="resultCost">—</strong></div>
+          </div><div class="pnl-result loss"><span>Estimasi kerugian bersih (stop)</span><strong id="resultLoss">—</strong></div><div class="pnl-result gain"><span>Estimasi keuntungan bersih (target)</span><strong id="resultGain">—</strong></div><div class="rr-line"><span>Net reward / risk</span><strong id="resultRR">—</strong></div><div id="riskStrategyFlag" class="strategy-flag" aria-live="polite"></div><p class="mini-note">Kerugian aktual dapat melebihi risk budget jika terjadi gap, likuiditas tidak cukup, atau suspensi. Ini bukan rekomendasi saham atau lot.</p></div></div>
+      </section>
+      <section class="page" id="page-about" aria-labelledby="about-title"><div class="page-heading"><div><div class="eyebrow">PROJECT / DOCUMENTATION</div><h1 id="about-title">Tentang IDX Swing Screener</h1><p>Prototype penelitian berbasis BAB 1–8 dan Development Step 1.</p></div></div><div class="dashboard-grid"><div class="panel span-8"><h2>Arsitektur website</h2><div class="pipeline"><div>CSV sintetis<br><small>Step 1 · OHLCV + IHSG</small></div><span>↓</span><div>Python Indicator Engine<br><small>EMA, RSI, ATR, ROC, RVOL, RS</small></div><span>↓</span><div>JSON hasil perhitungan<br><small>data/site_data.json</small></div><span>↓</span><div>GitHub Pages<br><small>HTML · CSS · JavaScript</small></div></div></div><div class="panel span-4"><h2>Batasan prototype</h2><div class="checklist about-list"><div>✓ Data sintetis, tidak real-time</div><div>✓ Kalkulator risiko di browser</div><div>✓ Checklist indikator dapat diaudit</div><div>○ Backtesting portofolio belum ada</div><div>○ Fundamental dan corporate action belum terintegrasi</div><div>○ Tanpa order trading otomatis</div></div></div><div class="panel span-12"><h2>Cara kerja</h2><p>Python membaca data sintetis dari Development Step 1, menghitung indikator EOD dan menulis JSON. Website GitHub Pages membaca JSON tersebut dan menjalankan filter serta kalkulator risiko langsung di browser. Tidak ada server Python ketika website dibuka.</p><p>Untuk penggunaan data BEI aktual, periksa lisensi data, calendar perdagangan, corporate action, histori status perdagangan, dan validitas point-in-time. Jangan mengubah label DEMO tanpa mengganti seluruh sumber serta memvalidasi pipeline terlebih dahulu.</p><a href="./README.md" class="text-link">Lihat README proyek →</a></div></div></section>
+      <footer class="page-footer"><span>IDX SWING SCREENER · EDUCATIONAL PROTOTYPE</span><span>© 2026 · No live market feed</span></footer>
+    </div>
+  </main>
+</div>
+<script src="./js/app.js" defer></script>
+</body>
+</html>
